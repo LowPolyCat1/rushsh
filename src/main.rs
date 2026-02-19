@@ -1,3 +1,5 @@
+use rushsh::init::run;
+
 fn main() {
-    println!("Hello, world!");
+    run();
 }
