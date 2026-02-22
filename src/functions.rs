@@ -2,7 +2,7 @@ use crate::hashing;
 use clap::ValueEnum;
 use md5::Md5;
 use sha2::{Sha224, Sha256, Sha384, Sha512, Sha512_224, Sha512_256};
-use sha3::{Keccak224, Sha3_224, Sha3_256};
+use sha3::{Keccak224, Keccak256, Keccak384, Keccak512, Sha3_224, Sha3_256, Sha3_384, Sha3_512};
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq, PartialOrd, Ord, ValueEnum)]
 pub enum HashFunction {
@@ -76,7 +76,25 @@ impl Hash for HashFunction {
             HashFunction::Keccak256Full => hashing::hash_data::<sha3::Keccak256>(input),
         }
     }
-    fn hash_file(&self, _path: &str) -> String {
-        todo!()
+    fn hash_file(&self, path: &str) -> String {
+        match self {
+            HashFunction::Sha256 => hashing::hash_file_stream::<Sha256>(path),
+            HashFunction::Sha224 => hashing::hash_file_stream::<Sha224>(path),
+            HashFunction::Sha512 => hashing::hash_file_stream::<Sha512>(path),
+            HashFunction::Sha384 => hashing::hash_file_stream::<Sha384>(path),
+            HashFunction::Sha512_256 => hashing::hash_file_stream::<Sha512_256>(path),
+            HashFunction::Sha512_224 => hashing::hash_file_stream::<Sha512_224>(path),
+            HashFunction::Blake3 => hashing::hash_file_blake3(path),
+            HashFunction::Md5 => hashing::hash_file_stream::<Md5>(path),
+            HashFunction::Sha3_256 => hashing::hash_file_stream::<Sha3_256>(path),
+            HashFunction::Sha3_224 => hashing::hash_file_stream::<Sha3_224>(path),
+            HashFunction::Sha3_384 => hashing::hash_file_stream::<Sha3_384>(path),
+            HashFunction::Sha3_512 => hashing::hash_file_stream::<Sha3_512>(path),
+            HashFunction::Keccak224 => hashing::hash_file_stream::<Keccak224>(path),
+            HashFunction::Keccak256 => hashing::hash_file_stream::<Keccak256>(path),
+            HashFunction::Keccak384 => hashing::hash_file_stream::<Keccak384>(path),
+            HashFunction::Keccak512 => hashing::hash_file_stream::<Keccak512>(path),
+            HashFunction::Keccak256Full => hashing::hash_file_stream::<Keccak256>(path),
+        }
     }
 }
